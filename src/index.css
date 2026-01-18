@@ -1,0 +1,329 @@
+:root {
+  --fontFamily: "Finger Paint", sans-serif;
+  --lightColor: #ffe4c4;
+  --background: #222222;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--background);
+  /* overflow-y: hidden; */
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: row;
+  margin-top: 10rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
+  gap: 10rem;
+}
+
+/* __________ LOGINIMAGE ____________*/
+
+.login-image-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 500px;
+}
+
+.login-image {
+  margin-left: auto;
+  mask-image: url("./assets/paint-mark.svg");
+  mask-position: center;
+  mask-size: cover;
+  mask-repeat: no-repeat;
+}
+
+.login-background-image {
+  height: 730px;
+  transition: all 0.5s ease;
+}
+
+.login-background-image:hover {
+  transform: scale(1.05);
+}
+
+/* ___________ LOGINFIELD ___________ */
+
+.login-section {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-title {
+  color: var(--lightColor);
+  margin-bottom: 2.5rem;
+  font-family: var(--fontFamily);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.form-input-fields {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  max-width: 300px;
+  margin-bottom: 1.5rem;
+}
+
+.form-input-field {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  overflow: hidden;
+  background-color: aliceblue;
+  border: 3px solid bisque;
+  transition: all 0.3s ease;
+}
+
+.username-form-input:is(:hover, :focus) {
+  transform: scale(1.1);
+}
+
+.username-form-input {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.password-input-container {
+  display: flex;
+  position: relative;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.password-input-container:hover {
+  transform: scale(1.1);
+}
+
+.password-form-input {
+  all: unset;
+  color: black;
+  flex: 1;
+}
+
+.password-form-eye {
+  height: 10px;
+  width: 10px;
+  transform: scale(2.5);
+  align-self: center;
+  cursor: pointer;
+}
+
+.form-input-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  max-width: 300px;
+}
+
+.login-button {
+  background-color: bisque;
+  border: 2px solid white;
+  border-radius: 50px;
+  padding: 1rem;
+  font-size: 1rem;
+  color: black;
+  font-family: var(--fontFamily);
+
+  mask-image: url("./assets/login-paint.svg");
+  mask-repeat: no-repeat;
+  mask-size: cover;
+  mask-position: center;
+
+  transition: all 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #222222;
+  cursor: pointer;
+  color: white;
+  border: 2px solid var(--lightColor);
+  animation: login-button-hover-animation 2.5s linear infinite;
+}
+
+@keyframes login-button-hover-animation {
+  0%,
+  65%,
+  100% {
+    transform: scale(1);
+  }
+  45%,
+  85% {
+    transform: scale(1.05);
+  }
+}
+
+.login-button-hover:hover {
+  cursor: pointer;
+}
+
+.register-button {
+  all: unset;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--fontFamily);
+  padding: 1rem;
+}
+
+.register-button:hover {
+  text-decoration: underline;
+  transform: scale(1.05);
+  color: var(--lightColor);
+}
+
+/* _________ FOOTER ___________ */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  width: 100%;
+  overflow: hidden;
+  justify-content: end;
+}
+
+.footer-content {
+  position: relative;
+  background-color: var(--lightColor);
+  font-family: var(--fontFamily);
+  transition: all 0.3s ease;
+  height: 0px;
+
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.footer-toggle-eyecatcher {
+  align-self: center;
+  height: 1px;
+  background-color: white;
+}
+
+.eyecatcher1 {
+  width: 1rem;
+  margin-bottom: 5px;
+
+  animation: catcher-animation 1.5s linear infinite;
+  animation-delay: 400ms;
+}
+.eyecatcher2 {
+  width: 2rem;
+  margin-bottom: 5px;
+  animation: catcher-animation 1.5s linear infinite;
+  animation-delay: 200ms;
+}
+.eyecatcher3 {
+  width: 3rem;
+  margin-bottom: 5px;
+  animation: catcher-animation 1.5s linear infinite;
+}
+
+@keyframes catcher-animation {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.footer-toggle-btn {
+  position: relative;
+  align-self: center;
+  border: none;
+  border-bottom: 2px solid gray;
+
+  width: 5rem;
+  height: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--lightColor);
+
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.footer-toggle-img {
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  overflow: hidden;
+}
+
+.footerVisible {
+  height: 200px;
+}
+
+.footer-background-overlay {
+  width: 100%;
+  height: 0px;
+  opacity: 0.1;
+  background-image: linear-gradient(
+      to top,
+      rgba(255, 228, 196, 0.2),
+      rgba(0, 0, 0, 0.2)
+    ),
+    url("./assets/topography.svg");
+  background-repeat: repeat;
+}
+
+.footer-background-overlay.footerVisible {
+  height: 200px;
+  position: absolute;
+}
+
+.footer-content div {
+  height: 100%;
+  position: relative;
+  z-index: inherit;
+  display: flex;
+  font-size: 2rem;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  padding: 0 7rem 0 7rem;
+}
+
+.footer-content div button {
+  all: unset;
+  cursor: pointer;
+  flex: 1;
+  height: 30%;
+  text-align: center;
+  border-left: 1px solid gray;
+  border-right: 1px solid gray;
+  transition: all 0.3s ease;
+}
+
+.footer-content div button:hover {
+  box-shadow: gray 0px 5px 5px;
+  margin-bottom: 5px;
+  border-top: 1px solid gray;
+  border-radius: 5px;
+}
